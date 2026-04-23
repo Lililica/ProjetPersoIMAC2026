@@ -1,0 +1,1012 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>RayMarcher Web | Dev Vlog</title>
+    <style>
+      :root {
+        color-scheme: only dark;
+        --theme-bg-a: #150810;
+        --theme-bg-b: #271122;
+        --theme-bg-c: #0c2a31;
+        --theme-surface: rgba(33, 14, 29, 0.8);
+        --theme-surface-strong: rgba(43, 16, 37, 0.94);
+        --theme-line: rgba(167, 224, 224, 0.26);
+        --theme-line-strong: rgba(167, 224, 224, 0.42);
+        --theme-text: #f9eef2;
+        --theme-muted: #a7e0e0;
+        --theme-accent: #db3f8f;
+        --theme-accent-2: #4aa3a2;
+        --theme-accent-3: #a7e0e0;
+        --theme-bg-glow-1: rgba(219, 63, 143, 0.24);
+        --theme-bg-glow-2: rgba(74, 163, 162, 0.34);
+        --theme-grid-line: rgba(167, 224, 224, 0.1);
+        --theme-mask-dark: rgba(8, 3, 6, 0.62);
+        --theme-mist-accent: rgba(219, 63, 143, 0.14);
+        --theme-mist-mint: rgba(167, 224, 224, 0.22);
+        --theme-mist-white: rgba(232, 170, 190, 0.06);
+        --theme-ambient-glow: rgba(74, 163, 162, 0.34);
+        --theme-rail-track: rgba(167, 224, 224, 0.2);
+        --theme-rail-shine: rgba(167, 224, 224, 0.62);
+        --theme-button-border: rgba(167, 224, 224, 0.36);
+        --theme-button-bg: rgba(74, 163, 162, 0.16);
+        --theme-button-hover-border: rgba(167, 224, 224, 0.62);
+        --theme-button-hover-bg: rgba(74, 163, 162, 0.32);
+        --theme-brand-glow: rgba(167, 224, 224, 0.62);
+        --theme-chip-bg: rgba(74, 163, 162, 0.14);
+        --theme-chip-border: rgba(167, 224, 224, 0.3);
+        --theme-title-soft: rgba(247, 240, 248, 0.95);
+        --bg-a: var(--theme-bg-a);
+        --bg-b: var(--theme-bg-b);
+        --bg-c: var(--theme-bg-c);
+        --surface: var(--theme-surface);
+        --surface-strong: var(--theme-surface-strong);
+        --line: var(--theme-line);
+        --line-strong: var(--theme-line-strong);
+        --text: var(--theme-text);
+        --muted: var(--theme-muted);
+        --accent: var(--theme-accent);
+        --accent-2: var(--theme-accent-2);
+        --accent-3: var(--theme-accent-3);
+        --bg-glow-1: var(--theme-bg-glow-1);
+        --bg-glow-2: var(--theme-bg-glow-2);
+        --grid-line: var(--theme-grid-line);
+        --mask-dark: var(--theme-mask-dark);
+        --mist-accent: var(--theme-mist-accent);
+        --mist-mint: var(--theme-mist-mint);
+        --mist-white: var(--theme-mist-white);
+        --ambient-glow: var(--theme-ambient-glow);
+        --rail-track: var(--theme-rail-track);
+        --rail-shine: var(--theme-rail-shine);
+        --button-border: var(--theme-button-border);
+        --button-bg: var(--theme-button-bg);
+        --button-hover-border: var(--theme-button-hover-border);
+        --button-hover-bg: var(--theme-button-hover-bg);
+        --brand-glow: var(--theme-brand-glow);
+        --intro-glow-1: rgba(219, 63, 143, 0.24);
+        --intro-glow-2: rgba(74, 163, 162, 0.2);
+        --chip-bg: var(--theme-chip-bg);
+        --chip-border: var(--theme-chip-border);
+        --subtitle-color: var(--theme-title-soft);
+        --meta-bg: rgba(74, 163, 162, 0.14);
+        --timeline-bg: rgba(36, 14, 30, 0.66);
+        --timeline-border: rgba(167, 224, 224, 0.24);
+        --timeline-active-border: rgba(167, 224, 224, 0.58);
+        --timeline-active-bg: rgba(27, 38, 46, 0.82);
+        --timeline-step-a: rgba(219, 63, 143, 0.26);
+        --timeline-step-b: rgba(74, 163, 162, 0.3);
+        --timeline-step-border: rgba(167, 224, 224, 0.32);
+        --viewport-glow-1: rgba(219, 63, 143, 0.22);
+        --viewport-glow-2: rgba(74, 163, 162, 0.34);
+        --viewport-bg-a: rgba(28, 11, 20, 0.94);
+        --viewport-bg-b: rgba(12, 39, 45, 0.96);
+        --viewport-border: rgba(167, 224, 224, 0.32);
+        --overlay-bg: rgba(26, 12, 22, 0.66);
+        --overlay-border: rgba(167, 224, 224, 0.26);
+        --overlay-text: rgba(249, 238, 242, 0.95);
+        --overlay-muted: rgba(167, 224, 224, 0.95);
+        --chapter-divider: rgba(167, 224, 224, 0.22);
+        --dot-glow: rgba(74, 163, 162, 0.62);
+        --shadow: 0 32px 80px rgba(17, 4, 10, 0.52);
+        --radius-xl: 28px;
+        --radius-lg: 20px;
+        --radius-md: 16px;
+        --progress: 0;
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      html,
+      body {
+        margin: 0;
+        min-height: 100%;
+        width: 100%;
+        overflow-x: hidden;
+        background:
+          radial-gradient(circle at 20% 20%, var(--bg-glow-1), transparent 24%),
+          radial-gradient(circle at 80% 8%, var(--bg-glow-2), transparent 20%),
+          linear-gradient(180deg, var(--bg-a), var(--bg-b) 55%, var(--bg-c));
+        color: var(--text);
+        font-family: "Iowan Old Style", "Palatino Linotype", "Book Antiqua", Georgia, serif;
+      }
+
+      body::before,
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      body::before {
+        background:
+          linear-gradient(var(--grid-line) 1px, transparent 1px),
+          linear-gradient(90deg, var(--grid-line) 1px, transparent 1px);
+        background-size: 100% 100%, 88px 88px;
+        mask-image: linear-gradient(180deg, var(--mask-dark), transparent 92%);
+        opacity: 0.16;
+      }
+
+      body::after {
+        background:
+          radial-gradient(circle at 20% 30%, var(--mist-accent), transparent 20%),
+          radial-gradient(circle at 75% 80%, var(--mist-mint), transparent 18%),
+          radial-gradient(circle at 50% 50%, var(--mist-white), transparent 45%);
+        filter: blur(4px);
+        opacity: calc(0.55 + (var(--progress) * 0.15));
+      }
+
+      #ambient-glow {
+        position: fixed;
+        inset: auto -14vw 18vh auto;
+        width: 38vw;
+        aspect-ratio: 1;
+        border-radius: 50%;
+        background: radial-gradient(circle, var(--ambient-glow), transparent 62%);
+        filter: blur(24px);
+        opacity: 0.7;
+        pointer-events: none;
+        z-index: 0;
+      }
+
+      .page {
+        position: relative;
+        z-index: 1;
+        width: min(1320px, calc(100vw - 32px));
+        margin: 0 auto;
+        padding: 24px 0 48px;
+      }
+
+      .rail {
+        position: fixed;
+        inset: 0 0 auto 0;
+        z-index: 3;
+        height: 4px;
+        background: var(--rail-track);
+        overflow: hidden;
+      }
+
+      .rail span {
+        display: block;
+        width: calc(var(--progress) * 100%);
+        height: 100%;
+        background: linear-gradient(90deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 18px var(--rail-shine);
+      }
+
+      .topbar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        margin-bottom: 22px;
+        color: var(--muted);
+        font-size: 0.86rem;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .topbar-links {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .topbar-link {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 10px 14px;
+        border-radius: 999px;
+        border: 1px solid var(--button-border);
+        background: var(--button-bg);
+        color: var(--text);
+        text-decoration: none;
+        font: 600 0.74rem/1 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+        transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+      }
+
+      .topbar-link:hover {
+        transform: translateY(-1px);
+        border-color: var(--button-hover-border);
+        background: var(--button-hover-bg);
+      }
+
+      .note a,
+      .chapter a,
+      .shot a {
+        color: var(--accent-2);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+      }
+
+      .note a:hover,
+      .chapter a:hover,
+      .shot a:hover {
+        color: var(--accent-3);
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 10px;
+      }
+
+      .brand-mark {
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 24px var(--brand-glow);
+      }
+
+      .hero {
+        display: grid;
+        grid-template-columns: minmax(0, 1.05fr) minmax(320px, 0.95fr);
+        gap: 24px;
+        align-items: start;
+        margin-bottom: 24px;
+      }
+
+      .intro,
+      .panel,
+      .chapter,
+      .shot,
+      .note {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        box-shadow: var(--shadow);
+        backdrop-filter: blur(18px);
+      }
+
+      .intro {
+        border-radius: var(--radius-xl);
+        padding: 28px;
+        position: relative;
+        overflow: hidden;
+      }
+
+      .intro::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background:
+          radial-gradient(circle at 10% 0%, var(--intro-glow-1), transparent 24%),
+          radial-gradient(circle at 95% 10%, var(--intro-glow-2), transparent 20%);
+        pointer-events: none;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--chip-bg);
+        border: 1px solid var(--chip-border);
+        color: var(--accent);
+        font: 600 0.76rem/1.1 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        position: relative;
+        z-index: 1;
+      }
+
+      h1 {
+        margin: 18px 0 14px;
+        font-size: clamp(2.8rem, 7vw, 5.8rem);
+        line-height: 0.94;
+        letter-spacing: -0.05em;
+        text-wrap: balance;
+        position: relative;
+        z-index: 1;
+      }
+
+      .subtitle {
+        max-width: 62ch;
+        margin: 0;
+        color: var(--subtitle-color);
+        font: 400 1.06rem/1.7 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        position: relative;
+        z-index: 1;
+      }
+
+      .meta-grid {
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 12px;
+        margin-top: 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .meta-card {
+        padding: 14px 16px;
+        border-radius: 18px;
+        background: var(--meta-bg);
+        border: 1px solid var(--chip-border);
+      }
+
+      .meta-card span {
+        display: block;
+        color: var(--muted);
+        font: 600 0.72rem/1.1 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        letter-spacing: 0.16em;
+        text-transform: uppercase;
+        margin-bottom: 8px;
+      }
+
+      .meta-card strong {
+        font: 600 1rem/1.4 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        color: var(--text);
+      }
+
+      .timeline {
+        display: grid;
+        gap: 14px;
+        margin-top: 24px;
+        position: relative;
+        z-index: 1;
+      }
+
+      .timeline-item {
+        display: grid;
+        grid-template-columns: 64px minmax(0, 1fr);
+        gap: 14px;
+        align-items: start;
+        padding: 16px;
+        border-radius: 20px;
+        background: var(--timeline-bg);
+        border: 1px solid var(--timeline-border);
+        transform: translateY(18px);
+        opacity: 0;
+        transition: opacity 0.7s ease, transform 0.7s ease, border-color 0.3s ease, background 0.3s ease;
+      }
+
+      .timeline-item.is-visible {
+        transform: translateY(0);
+        opacity: 1;
+      }
+
+      .timeline-item.is-active {
+        border-color: var(--timeline-active-border);
+        background: var(--timeline-active-bg);
+      }
+
+      .timeline-step {
+        width: 52px;
+        height: 52px;
+        border-radius: 16px;
+        display: grid;
+        place-items: center;
+        background: linear-gradient(180deg, var(--timeline-step-a), var(--timeline-step-b));
+        border: 1px solid var(--timeline-step-border);
+        color: var(--accent);
+        font: 700 1rem/1 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      .timeline-item h2,
+      .chapter h3,
+      .note h3 {
+        margin: 0 0 8px;
+        font: 600 clamp(1.1rem, 2vw, 1.45rem)/1.2 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        letter-spacing: -0.03em;
+      }
+
+      .timeline-item p,
+      .chapter p,
+      .note p,
+      .shot p,
+      .panel p {
+        margin: 0;
+        color: var(--muted);
+        font: 400 0.98rem/1.7 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      .timeline-item strong,
+      .chapter strong,
+      .shot strong,
+      .note strong {
+        color: var(--text);
+      }
+
+      .panel {
+        border-radius: var(--radius-xl);
+        padding: 18px;
+        position: sticky;
+        top: 20px;
+      }
+
+      .panel-head {
+        display: flex;
+        justify-content: space-between;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 16px;
+      }
+
+      .panel-head strong {
+        display: block;
+        font: 600 1rem/1.2 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      .panel-head span {
+        display: block;
+        color: var(--muted);
+        font: 500 0.8rem/1.2 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      .status-pill {
+        padding: 10px 12px;
+        border-radius: 999px;
+        background: var(--chip-bg);
+        border: 1px solid var(--chip-border);
+        color: var(--accent-3);
+        font: 600 0.76rem/1 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .viewport-shell {
+        position: relative;
+        overflow: hidden;
+        border-radius: 22px;
+        width: 100%;
+        background:
+          radial-gradient(circle at 20% 0%, var(--viewport-glow-1), transparent 26%),
+          radial-gradient(circle at 80% 20%, var(--viewport-glow-2), transparent 24%),
+          linear-gradient(180deg, var(--viewport-bg-a), var(--viewport-bg-b));
+        border: 1px solid var(--viewport-border);
+        aspect-ratio: 16 / 9;
+        min-height: 0;
+      }
+
+      #canvas {
+        width: 100%;
+        height: 100%;
+        display: block;
+        outline: none;
+        background: transparent;
+        position: relative;
+        z-index: 1;
+      }
+
+      .viewport-overlay {
+        position: absolute;
+        inset: 0;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 18px;
+        pointer-events: none;
+        z-index: 2;
+      }
+
+      .viewport-chip,
+      .viewport-legend {
+        align-self: flex-start;
+        padding: 8px 12px;
+        border-radius: 999px;
+        background: var(--overlay-bg);
+        border: 1px solid var(--overlay-border);
+        color: var(--overlay-text);
+        font: 600 0.74rem/1 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+        letter-spacing: 0.18em;
+        text-transform: uppercase;
+        backdrop-filter: blur(12px);
+      }
+
+      .viewport-legend {
+        align-self: flex-end;
+        max-width: 18rem;
+        letter-spacing: 0.04em;
+        text-transform: none;
+        line-height: 1.5;
+        color: var(--overlay-muted);
+      }
+
+      .shot-grid {
+        display: grid;
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 14px;
+        margin-top: 16px;
+      }
+
+      .shot,
+      .chapter,
+      .note {
+        border-radius: var(--radius-lg);
+        padding: 20px;
+      }
+
+      .shot {
+        min-height: 160px;
+      }
+
+      .chapter,
+      .note {
+        margin-top: 16px;
+      }
+
+      .chapter-list {
+        display: grid;
+        gap: 12px;
+        margin-top: 14px;
+      }
+
+      .chapter-row {
+        display: flex;
+        align-items: flex-start;
+        gap: 12px;
+        padding: 12px 0 0;
+        border-top: 1px solid var(--chapter-divider);
+      }
+
+      .chapter-row:first-child {
+        border-top: 0;
+        padding-top: 0;
+      }
+
+      .chapter-row .dot {
+        width: 10px;
+        height: 10px;
+        margin-top: 8px;
+        border-radius: 50%;
+        background: linear-gradient(135deg, var(--accent), var(--accent-2));
+        box-shadow: 0 0 16px var(--dot-glow);
+        flex: none;
+      }
+
+      .chapter-row strong {
+        display: block;
+        margin-bottom: 4px;
+        font: 600 0.95rem/1.3 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      .footer-note {
+        margin-top: 22px;
+        color: var(--muted);
+        font: 400 0.92rem/1.65 "Avenir Next", "Helvetica Neue", Helvetica, sans-serif;
+      }
+
+      .reveal {
+        transition: opacity 0.75s ease, transform 0.75s ease;
+      }
+
+      .reveal:not(.is-visible) {
+        opacity: 0;
+        transform: translateY(16px);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      @media (max-width: 1080px) {
+        .hero {
+          grid-template-rows: 1fr;
+        }
+
+        .panel {
+          position: relative;
+          top: 0;
+        }
+
+        .viewport-shell {
+          min-height: 60vh;
+        }
+      }
+
+      @media (max-width: 760px) {
+        .page {
+          width: min(100vw, calc(100vw - 20px));
+          padding-top: 18px;
+        }
+
+        .topbar {
+          flex-direction: column;
+          align-items: flex-start;
+          letter-spacing: 0.1em;
+        }
+
+        .intro,
+        .panel,
+        .chapter,
+        .shot,
+        .note {
+          border-radius: 20px;
+        }
+
+        .intro {
+          padding: 22px;
+        }
+
+        h1 {
+          font-size: clamp(2.2rem, 14vw, 4rem);
+        }
+
+        .meta-grid,
+        .shot-grid {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline-item {
+          grid-template-columns: 1fr;
+        }
+
+        .timeline-step {
+          width: 46px;
+          height: 46px;
+        }
+
+        .viewport-shell {
+          aspect-ratio: 16 / 9;
+          min-height: 0;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation-duration: 0.01ms !important;
+          animation-iteration-count: 1 !important;
+          transition-duration: 0.01ms !important;
+          scroll-behavior: auto !important;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div id="ambient-glow" aria-hidden="true"></div>
+    <div class="rail" aria-hidden="true"><span></span></div>
+
+    <main class="page">
+      <div class="topbar">
+        <div class="brand">
+          <span class="brand-mark" aria-hidden="true"></span>
+          <span>Raytracer et Raymarcher - Lucas TERRASSON</span>
+        </div>
+        <div class="topbar-links">
+          <a class="topbar-link" href="index.html">Présentation</a>
+          <a class="topbar-link" href="raymarcher.html">Raymarcher</a>
+          <a class="topbar-link" href="raytracer.html">Raytracer</a>
+          <span>IMAC 2026</span>
+        </div>
+      </div>
+
+      <section class="hero">
+        <article class="intro reveal" data-reveal>
+          <div class="eyebrow">PROJET PÉDAGOGIQUE PERSONNEL - IMAC 3 - 2025/2026</div>
+          <h1>Raytracer ou Raymarcher ?</h1>
+          <p class="subtitle">
+            Ce projet explore deux approches différentes de rendu en temps réel: un raytracer et un raymarcher. 
+            Vous trouverez ma démarche, mes choix techniques et mes résultats pour chacun des rendus, présentés dans chaque pages dédiées.
+          </p>
+
+          <div class="meta-grid">
+            <div class="meta-card">
+              <span>Point de départ</span>
+              <strong>Comment faire en sorte d'avoir un rendu réaliste en temps réel ? Un modèle proche de la réalité est-il réalisable ?</strong>
+            </div>
+            <div class="meta-card">
+              <span>Objectif</span>
+              <strong>Découvrir les différences et les inconvénients entre un raytracer et un raymarcher.</strong>
+            </div>
+            <div class="meta-card">
+              <span>Résultat</span>
+              <strong>Un rendu en WebGL2 compilé depuis du C++. Deux viewer interactifs pour analyser les différences.</strong>
+            </div>
+          </div>
+
+          <div class="timeline">
+            <section class="timeline-item reveal" data-reveal data-step="0">
+              <div class="timeline-step">01</div>
+              <div>
+                <h2>Définir les environnements de développement</h2>
+                <p>
+                  L'idée intial était de déveloper les deux viewers avec OpenGL, en C++ puis de faire un rendu vidéo. 
+                  Cepedant, en approfondissant le sujet, je suis tombé sur des ressources et des démos WebGL/WebGPU qui faisaient 
+                  tourner des rendus OpenGL en temps réel mais surtout dans le navigateur donc plus accessible. J'ai décidé de me tourner vers cette solution pour pouvoir présenter les résultats de manière plus interactive.
+                </p>
+              </div>
+            </section>
+
+        
+            <section class="timeline-item reveal" data-reveal data-step="1">
+              <div class="timeline-step">02</div>
+              <div>
+                <h2>Créer un Raymarcher</h2>
+                <p>
+                  Le raymarcher est un bon point de départ pour se familiariser avec les concepts de base du rendu en temps réel. Les concepts de champs de distance, de marche adaptative et de shading basique sont plus accessibles que dans un raytracer traditionnel.
+                  En construisant une scène simple avec une sphère et un plan, on peut rapidement obtenir un rendu visuellement intéressant tout en explorant les fondamentaux du raymarching.
+                  Notament lorsque l'on abordera les fractals, le raymarcher devient vraiment impressionnant très rapidement.
+                </p>
+              </div>
+            </section>
+
+            <section class="timeline-item reveal" data-reveal data-step="2">
+              <div class="timeline-step">03</div>
+              <div>
+                <h2>Créer un Raytracer</h2>
+                <p>
+                  Le raytracing est un concept un peu plus délicat. Il demande de plus grosses connaissances de bases et est surtout plus complexe à implémenter. 
+                  Cependant, il permet d'obtenir des résultats plus réalistes et de mieux comprendre les principes fondamentaux du rendu en temps réel.
+                  Pour le coup, le concept de raytracing est vraiment bien documenté et est largement un sujet d'actualité notament dans le jeu vidéo.
+                  On pourrait donc pousser le projet plus loin que le raymarcher.
+                </p>
+              </div>
+            </section>
+
+            <section class="timeline-item reveal" data-reveal data-step="3">
+              <div class="timeline-step">04</div>
+              <div>
+                <h2>Implémentation WEB</h2>
+                <p>
+                  La partie Web est un défi pour moi. Je n'ai jamais travaillé avec WebGL ou WebGPU auparavant, donc il y a une courbe d'apprentissage à surmonter.
+                  Cependant, cela me permet de découvrir de nouvelles technologies et de comprendre un minimum comment les rendus en temps réel peuvent être optimisés pour le web. 
+                  Je me suis basé sur des ressources, des templates et des démos existantes pour construire mes viewers, en adaptant les concepts de base du raymarching et du raytracing à l'environnement WebGL2.
+                  J'ai pu aussi m'intéresser à Github Pages pour héberger mes projets et les rendre accessibles facilement.
+                </p>
+              </div>
+            </section>
+
+            <section class="timeline-item reveal" data-reveal data-step="4">
+              <div class="timeline-step">05</div>
+              <div>
+                <h2>Direction artistique et paramétrage</h2>
+                <p>
+                  Le réglage fin obligatoire pour avoir un rendu agréable. Le but est quand même de mettre en avant ces méthodes de rendus.
+                  J'ai donc passé du temps à ajuster les paramètres et de fouiller sur comment faire du "beau".
+                  J'ai passé également du temps afin d'ajuster la direction artistique de cette page web !
+                </p>
+              </div>
+            </section>
+          </div>
+        </article>
+
+        <aside >
+
+          <div class="viewport-shell">
+            <canvas id="canvas" oncontextmenu="event.preventDefault()" tabindex="-1"></canvas>
+            <div class="viewport-overlay" aria-hidden="true">
+              <div class="viewport-chip">Raymarcher</div>
+
+            </div>
+          </div>
+
+          <div class="note reveal" data-reveal>
+            <h3>Plan d'action :</h3>
+          
+            <div class="shot-grid">
+              <div class="shot reveal" data-reveal>
+                <h3>Raytracer :</h3>
+                <p>  - Implémentation en WebGL2 avec JS directement.</p>
+                <p>  - Tests/Implémentation de différents paramètres.</p>
+                <p>  - Optimisations potentielles.</p>
+              </div>
+              <div class="shot reveal" data-reveal>
+                <h3>Raymarcher :</h3>  
+                <p> - Implémentation OpenGL en C++.</p>
+
+                  <p>   - Portage WebGL2 avec Emscripten.</p>
+
+                  <p>   - Implémentation de différentes fonctions SDF dans le shader.</p>
+
+                  <p>   - Test sur des fractals.</p>
+
+                  <p>   - Optimisations potentielles.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="chapter reveal" data-reveal>
+            <h3>Recap de la pipeline de rendu :</h3>
+            <div class="chapter-list">
+              <div class="chapter-row">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <strong>1. Canvas et camera</strong>
+                  <p>Donner au moteur un cadre stable, une projection simple et des dimensions propres.</p>
+                </div>
+              </div>
+              <div class="chapter-row">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <strong>2. Distance fields</strong>
+                  <p>Composer la sphere, le sol et les operations de distance pour obtenir une scene lisible.</p>
+                </div>
+              </div>
+              <div class="chapter-row">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <strong>3. Shading</strong>
+                  <p>Ajouter lumiere, fog et contraste pour donner du relief sans surcharger.</p>
+                </div>
+              </div>
+              <div class="chapter-row">
+                <span class="dot" aria-hidden="true"></span>
+                <div>
+                  <strong>4. Reglages exposes</strong>
+                  <p>Exporter les sliders de controle vers ImGui pour tester la scene en direct.</p>
+                </div>
+              </div>
+            </div>
+          </div> 
+
+          <div class="note reveal" data-reveal>
+            <h3>Contexte : Pourquoi parler du Ray Marching ou Ray Tracing ?</h3>
+            <p>
+	              Dans beaucoup de sujets informatiques modernes, on ne cherche pas seulement a "afficher de la 3D" mais a produire une image qui parait crédible, 
+                lisible et reactive. Le public attend des ombres cohèrentes, des materiaux convaincants, une bonne profondeur visuelle et surtout une interaction fluide. 
+                Cela impose une contrainte forte: calculer une image de qualité en quelques millisecondes par frame. A 60 FPS, le budget total est environ 16,6 ms par image, 
+                et il faut partager ce temps entre rendu, logique, UI et potentielement post-traitements. C'est ce contexte qui rend le choix de la methode de rendu central: 
+                une technique visuellement superbe mais trop lente n'est pas viable, et une technique rapide mais peu lisible peut nuire a l'experience.
+              </p>
+              <p>
+                Cette comparaison est très actuelle pour au moins quatre raisons. D'abord, dans le jeu video, le raytracing/pathtracing temps réel est devenu un standard de réfèrence 
+                pour certains effets (reflets, ombres, eclairage indirect), mais il reste couteux. Ensuite, sur le web interactif, on veut des experiences visuelles riches dans le navigateur, mais
+                avec des contraintes de compatibilité et de performance plus strictes que sur du natif donc une question d'optimisation s'impose. Troisiémement, dans les demos shader et le procedural art, 
+                le raymarching est très populaire car il permet de créer vite des univers visuels originaux avec peu d'assets. Enfin, dans l'industrie, les pipelines hybrides deviennent 
+                la norme: raster + raytracing + effets proceduraux. Comprendre raymarcher et raytracer aide donc a faire des choix techniques concrets aujourd'hui, pas seulement a connaitre deux theories.
+              </p>
+              <p>
+                Le coeur du sujet peut se formuler ainsi: faut-il privilégier la fidelité physique, ou l'optimisation des programmes ? Dans les faits, faire les deux est le mieux et peux même ne pas être incompatible.
+                Le raytracer est souvent meilleur pour reproduire des interactions lumineuses réalistes sur des assets geometriques classiques. Le raymarcher, lui, 
+                excelle lorsqu'on veut explorer des formes implicites, des effets artistiques et des scenes procédurales rapidement itérables. Mais ce n'est pas un duel absolu: chaque approche a ses couts (performance, complexite, robustesse, maintenance) et ses terrains de force. 
+                La bonne question devient alors: pour quel objectif visuel, quelle plateforme, et quel budget de calcul, quelle approche offre le meilleur compromis?
+              </p>
+              
+          </div> 
+        </aside>
+      </section>
+      
+
+      <section class="note reveal" data-reveal>
+        <h3>Implémentation WEB : Comment ça marche ?</h3>
+        <p>
+          J'ai pu mettre en place une pipeline de développement qui me permet de compiler mes moteurs de rendu en C++ vers du WebGL2 avec le WebAssembly grâce à <a href="https://emscripten.org/" target="_blank" rel="noopener noreferrer">Emscripten</a>.
+          Je peux ensuite inclure le code compilé dans cette page web en les implémentant dans des viewers interactifs. Tout ça est controlable grace au JavaScript qui gère aussi les interactions avec la page et les effets de scroll.
+
+          Pour l'hébergement, j'ai utilisé <a href="https://pages.github.com/" target="_blank" rel="noopener noreferrer">GitHub Pages</a> qui me permet de déployer facilement mes projets et de les rendre accessibles à tous. 
+          Cela passe par la création d'un repository pour chaque projet, le push du code compilé et de la page web, puis la configuration de Github Pages pour servir le contenu.
+          À chaque push sur mon main (que vous trouverez sur mon <a href="https://github.com/Lililica/RayMarcherWeb_Test" target="_blank" rel="noopener noreferrer">repository</a>), la page est actualisée automatiquement avec les dernières modifications, 
+          ce qui facilite grandement le processus de développement et de présentation des résultats. Et cela supporte même le multipage !
+
+          N'étant pas un expert du web, j'ai aussi utilisé des templates et des ressources existantes (De plusieurs sources, Squarespace, Wix, Tutoriels YouTube,...) pour construire la structure de ma page 
+          et surtout m'assurer que tout fonctionne correctement avec les rendus WebGL2.
+        </p>
+      </section>
+
+      <section class="chapter reveal" data-reveal>
+        <h3>Direction artistique :</h3>
+        <div class="chapter-list">
+          <div class="chapter-row">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <strong>Ma Palette de couleurs : </strong>
+              <img src="./palette.png" alt="Palette de couleurs" style="max-width: 600px; margin-top: 12px;">
+            </div>
+          </div>
+          <div class="chapter-row">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <strong>Inspirations : </strong>
+              <img src="./Temp1.png" alt="Palette de couleurs" style="max-width: 400px; margin-top: 12px;">
+              <img src="./Temp2.png" alt="Palette de couleurs" style="max-width: 500px; margin-top: 12px;">
+
+            </div>
+          </div>
+          <div class="chapter-row">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <strong>Volonté :</strong>
+              <p>Une interface sombre, des accents froids et une présentation qui laisse le rendu dominer.</p>
+            </div>
+          </div>
+          <div class="chapter-row">
+            <span class="dot" aria-hidden="true"></span>
+            <div>
+              <strong>Objectifs :</strong>
+              <p>Créer 3 pages, une pour expliquer expliquer le processus de développement et les deux autres pour montrer les modèles.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <p class="footer-note reveal" data-reveal>
+        Lucas TERRASSON - 2026 - lucas.terrasson@edu.esiee.fr
+      </p>
+    </main>
+
+    <script>
+      (function() {
+        var root = document.documentElement;
+        var revealTargets = Array.prototype.slice.call(document.querySelectorAll('[data-reveal]'));
+        var timelineItems = Array.prototype.slice.call(document.querySelectorAll('[data-step]'));
+        var statusNode = document.getElementById('runtime-status');
+        var activeStep = 0;
+
+        function setProgress() {
+          var scrollTop = window.pageYOffset || document.documentElement.scrollTop || 0;
+          var maxScroll = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+          var progress = Math.min(1, Math.max(0, scrollTop / maxScroll));
+          root.style.setProperty('--progress', progress.toFixed(4));
+        }
+
+        function setActiveStep(step) {
+          if (step === activeStep) {
+            return;
+          }
+
+          activeStep = step;
+
+          for (var i = 0; i < timelineItems.length; i += 1) {
+            var item = timelineItems[i];
+            var itemStep = Number(item.getAttribute('data-step') || '0');
+            if (itemStep === step) {
+              item.classList.add('is-active');
+            } else {
+              item.classList.remove('is-active');
+            }
+          }
+        }
+
+        var observer = new IntersectionObserver(function(entries) {
+          for (var i = 0; i < entries.length; i += 1) {
+            if (entries[i].isIntersecting) {
+              entries[i].target.classList.add('is-visible');
+              if (entries[i].target.hasAttribute('data-step')) {
+                setActiveStep(Number(entries[i].target.getAttribute('data-step') || '0'));
+              }
+            }
+          }
+        }, {
+          threshold: 0.28,
+          rootMargin: '0px 0px -8% 0px'
+        });
+
+        for (var j = 0; j < revealTargets.length; j += 1) {
+          observer.observe(revealTargets[j]);
+        }
+
+        window.addEventListener('scroll', setProgress, { passive: true });
+        window.addEventListener('resize', setProgress);
+        setProgress();
+
+        if (window.Module) {
+          var previousRuntimeHook = window.Module.onRuntimeInitialized;
+          window.Module.onRuntimeInitialized = function() {
+            if (statusNode) {
+              statusNode.textContent = 'ready';
+            }
+
+            if (typeof previousRuntimeHook === 'function') {
+              previousRuntimeHook();
+            }
+          };
+        }
+      })();
+
+      var Module = {
+        canvas: (function() {
+          return document.getElementById('canvas');
+        })(),
+        onRuntimeInitialized: function() {
+          var statusNode = document.getElementById('runtime-status');
+          if (statusNode) {
+            statusNode.textContent = 'ready';
+          }
+        }
+      };
+    </script>
+    {{{ SCRIPT }}}
+  </body>
+</html>
