@@ -303,7 +303,9 @@ void main() {
   requestAnimationFrame(frame);
 }
 
-init().catch((error) => {
+try {
+  init();
+} catch (error) {
   console.error(error);
-  setError(`Erreur WebGL2: ${error.message}`);
-});
+  setError(`Erreur WebGL2 : ${error.message}`);
+}

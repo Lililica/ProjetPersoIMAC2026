@@ -112,8 +112,8 @@ if [ -f "$PROJECT_ROOT/web/raytracer.js" ]; then
   cp "$PROJECT_ROOT/web/raytracer.js" "$DIST_DIR/raytracer.js"
 fi
 
-# Copy static image assets referenced by HTML pages.
-for asset in "$PROJECT_ROOT"/web/*.{png,jpg,jpeg,gif,webp,svg}; do
+# Copy stylesheets and static image assets referenced by HTML pages.
+for asset in "$PROJECT_ROOT"/web/*.{css,png,jpg,jpeg,gif,webp,svg}; do
   if [ -f "$asset" ]; then
     cp "$asset" "$DIST_DIR/"
   fi

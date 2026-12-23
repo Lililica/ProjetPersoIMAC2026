@@ -1,427 +1,109 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="fr">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>RayTracer | Live Viewer</title>
-    <style>
-:root {
-  color-scheme: dark;
-
-  /* Colors */
-  --bg-a: #150810;
-  --bg-b: #271122;
-  --bg-c: #0c2a31;
-
-  --surface: rgba(33, 14, 29, 0.8);
-  --surface-strong: rgba(43, 16, 37, 0.94);
-
-  --line: rgba(167, 224, 224, 0.26);
-  --line-strong: rgba(167, 224, 224, 0.42);
-
-  --text: #f9eef2;
-  --muted: #a7e0e0;
-
-  --accent: #db3f8f;
-  --accent-2: #4aa3a2;
-  --accent-3: #a7e0e0;
-
-  /* Effects */
-  --glow-a: rgba(219, 63, 143, 0.24);
-  --glow-b: rgba(74, 163, 162, 0.34);
-
-  --shadow: 0 32px 80px rgba(17, 4, 10, 0.52);
-
-  /* Radius */
-  --radius-xl: 28px;
-  --radius-lg: 20px;
-  --radius-md: 14px;
-}
-
-/* ========== BASE ========== */
-
-* { box-sizing: border-box; }
-
-html, body {
-  margin: 0;
-  width: 100%;
-  min-height: 100%;
-  color: var(--text);
-
-  background:
-    radial-gradient(circle at 20% 20%, var(--glow-a), transparent 25%),
-    radial-gradient(circle at 80% 10%, var(--glow-b), transparent 20%),
-    linear-gradient(180deg, var(--bg-a), var(--bg-b) 55%, var(--bg-c));
-
-  font-family: "Iowan Old Style", Georgia, serif;
-}
-
-/* ========== LAYOUT ========== */
-
-.page {
-  width: min(1280px, calc(100vw - 32px));
-  margin: auto;
-  padding: 20px 0 40px;
-}
-
-.grid {
-  display: grid;
-  grid-template-columns: 1.15fr 0.85fr;
-  gap: 18px;
-}
-
-@media (max-width: 980px) {
-  .grid { grid-template-columns: 1fr; }
-}
-
-/* ========== TOPBAR ========== */
-
-.topbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  margin-bottom: 18px;
-}
-
-.brand {
-  font: 600 0.9rem "Avenir Next", sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-  color: var(--muted);
-}
-
-.links {
-  display: flex;
-  gap: 8px;
-}
-
-.link {
-  padding: 10px 14px;
-  border-radius: 999px;
-  border: 1px solid var(--line);
-  background: rgba(74, 163, 162, 0.12);
-  color: var(--text);
-  text-decoration: none;
-  font: 600 0.72rem "Avenir Next", sans-serif;
-  letter-spacing: 0.12em;
-  text-transform: uppercase;
-}
-
-.link.active {
-  border-color: var(--accent-3);
-  background: rgba(74, 163, 162, 0.25);
-}
-
-/* ========== PANEL ========== */
-
-.panel {
-  background: var(--surface);
-  border: 1px solid var(--line);
-  border-radius: var(--radius-lg);
-  backdrop-filter: blur(14px);
-  box-shadow: var(--shadow);
-}
-
-/* ========== VIEWER ========== */
-
-.viewer-wrap {
-  padding: 14px;
-}
-
-#rt-view {
-  width: 100%;
-  aspect-ratio: 16 / 9;
-  border-radius: var(--radius-md);
-  border: 1px solid var(--line);
-  background: radial-gradient(circle, #000, #111);
-}
-
-/* ========== META ========== */
-
-.meta {
-  padding: 16px 18px;
-}
-
-.meta h1 {
-  margin: 0 0 10px;
-  font-size: clamp(1.5rem, 4vw, 2.4rem);
-}
-
-.meta p {
-  margin: 0;
-  color: var(--muted);
-  font: 400 0.95rem/1.6 "Avenir Next", sans-serif;
-}
-
-/* ========== CONTROLS ========== */
-
-.controls {
-  padding: 14px;
-  display: grid;
-  gap: 12px;
-}
-
-.controls h2 {
-  margin: 0;
-  font: 600 1rem "Avenir Next", sans-serif;
-}
-
-.control {
-  display: grid;
-  gap: 6px;
-}
-
-.control label {
-  display: flex;
-  justify-content: space-between;
-  font: 600 0.75rem "Avenir Next", sans-serif;
-  color: var(--muted);
-  text-transform: uppercase;
-}
-
-.control input {
-  width: 100%;
-}
-
-/* ========== FLOW (EXPLICATION) ========== */
-
-.flow-grid {
-  margin-top: 20px;
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 12px;
-}
-
-@media (max-width: 760px) {
-  .flow-grid { grid-template-columns: 1fr; }
-}
-
-.flow-card {
-  padding: 16px;
-  border-radius: var(--radius-lg);
-  background: var(--surface);
-  border: 1px solid var(--line);
-  display: grid;
-  gap: 10px;
-}
-
-.flow-step {
-  font: 600 0.7rem "Avenir Next", sans-serif;
-  letter-spacing: 0.12em;
-  color: var(--accent-3);
-  text-transform: uppercase;
-}
-
-.flow-card h3 {
-  margin: 0;
-  font: 600 1rem "Avenir Next", sans-serif;
-}
-
-.flow-card p {
-  margin: 0;
-  font: 0.9rem/1.5 "Avenir Next", sans-serif;
-  color: var(--muted);
-}
-
-/* ========== SCHEMA ========== */
-
-.flow-schema {
-  padding: 10px;
-  border-radius: 10px;
-  border: 1px solid var(--line);
-  background: rgba(0,0,0,0.25);
-}
-
-.schema-row {
-  display: flex;
-  gap: 8px;
-  flex-wrap: wrap;
-}
-
-.schema-box {
-  padding: 6px 8px;
-  border-radius: 6px;
-  border: 1px solid var(--line);
-  background: rgba(74,163,162,0.15);
-  font: 600 0.72rem monospace;
-}
-
-.schema-pill {
-  padding: 6px 10px;
-  border-radius: 999px;
-  border: 1px solid var(--line-strong);
-  color: var(--accent-3);
-  background: rgba(219,63,143,0.15);
-}
-
-.schema-arrow {
-  color: var(--accent-2);
-}
-
-.schema-note {
-  font-size: 0.75rem;
-  color: var(--muted);
-  margin-top: 6px;
-}
-    </style>
-  </head>
-  <body>
-    <main class="page">
-      <div class="topbar">
-        <div class="brand">RayTracer / WebGL2</div>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Raytracer temps réel, Lucas Terrasson</title>
+    <meta name="description" content="Raytracer temps réel en WebGL2, avec reflets et réglages interactifs.">
+    <link rel="icon" type="image/png" href="https://lililica.github.io/Portfolio_web/data/favicon.png">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css?v=1.0">
+</head>
+<body class="zone-a">
+    <nav class="nav wrap" aria-label="Navigation principale">
+        <a class="brand" href="https://lililica.github.io/Portfolio_web/">Lucas Terrasson</a>
         <div class="links">
-          <a class="link" href="index.html">Présentation</a>
-          <a class="link" href="raymarcher.html">Raymarcher</a>
-          <a class="link active" href="raytracer.html">Raytracer</a>
-          <span>IMAC 2026</span>
+            <a href="index.html">Présentation</a>
+            <a href="raymarcher.html">Raymarcher</a>
+            <a href="raytracer.html" aria-current="page">Raytracer</a>
         </div>
-      </div>
+    </nav>
 
-      <section class="grid">
-        <article class="panel">
-          <div class="viewer-wrap">
-            <canvas id="rt-view" aria-label="Raytracer WebGL2 viewer"></canvas>
-          </div>
-          <div class="meta">
-            <h1>Live Raytracer Viewer</h1>
-            <p>
-              Viewer WebGL2 en temps réel : sphère + plan, rebonds spéculaires et sky lighting.
-              Les contrôles à droite pilotent les paramètres du shader.
-            </p>
-          </div>
-        </article>
+    <header class="page-title wrap">
+        <h1>Raytracer</h1>
+        <p>Deux sphères réfléchissantes sur un damier, calculées en temps réel avec WebGL2. Les réglages sous l’image modifient la scène en direct.</p>
+    </header>
 
-        <aside class="panel controls">
-          <h2>Render Controls</h2>
-          <div id="error" class="error"></div>
-
-          <div class="control">
-            <label for="exposure"><span>Exposure</span><span id="exposure-val">1.20</span></label>
-            <input id="exposure" type="range" min="0.2" max="3" step="0.01" value="1.2" />
-          </div>
-
-          <div class="control">
-            <label for="fov"><span>FOV</span><span id="fov-val">42</span></label>
-            <input id="fov" type="range" min="25" max="95" step="1" value="42" />
-          </div>
-
-          <div class="control">
-            <label for="radius"><span>Sphere Radius</span><span id="radius-val">0.85</span></label>
-            <input id="radius" type="range" min="0.2" max="1.6" step="0.01" value="0.85" />
-          </div>
-
-          <div class="control">
-            <label for="bounces"><span>Bounces</span><span id="bounces-val">3</span></label>
-            <input id="bounces" type="range" min="1" max="4" step="1" value="3" />
-          </div>
-
-          <div class="control">
-            <label for="maxdist"><span>Max Distance</span><span id="maxdist-val">60</span></label>
-            <input id="maxdist" type="range" min="10" max="120" step="1" value="60" />
-          </div>
-
-          <div class="control">
-            <label for="lightx"><span>Light X</span><span id="lightx-val">2.6</span></label>
-            <input id="lightx" type="range" min="-8" max="8" step="0.1" value="2.6" />
-          </div>
-
-          <div class="control">
-            <label for="lighty"><span>Light Y</span><span id="lighty-val">3.4</span></label>
-            <input id="lighty" type="range" min="0.2" max="10" step="0.1" value="3.4" />
-          </div>
-
-          <div class="control">
-            <label for="lightz"><span>Light Z</span><span id="lightz-val">1.4</span></label>
-            <input id="lightz" type="range" min="-8" max="8" step="0.1" value="1.4" />
-          </div>
-        </aside>
-      </section>
-
-
-      <div class="flow-grid">
-        <article class="flow-card">
-          <span class="flow-step">Étape 1</span>
-          <h3>Construire une scène physiquement réaliste</h3>
-          <p>
-            On décrit la géométrie (maillages, instances), les matériaux (BRDF/BSDF complexes : métal, verre, subsurface…)
-            et les sources lumineuses (ponctuelles, HDRI, émissives).
-            L’objectif est un modèle physiquement cohérent pour permettre des interactions lumineuses réalistes.
-          </p>
-          <div class="flow-schema" aria-hidden="true">
-            <div class="schema-row">
-              <span class="schema-box">Scene</span>
-              <span class="schema-arrow">=</span>
-              <span class="schema-pill">Geometry + Materials + Lights</span>
+    <main>
+        <div class="viewer wrap">
+            <div class="frame"><canvas id="rt-view" role="img" aria-label="Rendu du raytracer en direct"></canvas></div>
+            <div id="error" class="error" role="alert"></div>
+            <div class="controls">
+                <div class="control">
+                    <label for="exposure"><span>Exposition</span><span id="exposure-val">1.20</span></label>
+                    <input id="exposure" type="range" min="0.2" max="3" step="0.01" value="1.2">
+                </div>
+                <div class="control">
+                    <label for="fov"><span>Champ de vision</span><span id="fov-val">42</span></label>
+                    <input id="fov" type="range" min="25" max="95" step="1" value="42">
+                </div>
+                <div class="control">
+                    <label for="radius"><span>Rayon des sphères</span><span id="radius-val">0.85</span></label>
+                    <input id="radius" type="range" min="0.2" max="1.6" step="0.01" value="0.85">
+                </div>
+                <div class="control">
+                    <label for="bounces"><span>Rebonds</span><span id="bounces-val">3</span></label>
+                    <input id="bounces" type="range" min="1" max="4" step="1" value="3">
+                </div>
+                <div class="control">
+                    <label for="maxdist"><span>Distance max</span><span id="maxdist-val">60</span></label>
+                    <input id="maxdist" type="range" min="10" max="120" step="1" value="60">
+                </div>
+                <div class="control">
+                    <label for="lightx"><span>Lumière X</span><span id="lightx-val">2.6</span></label>
+                    <input id="lightx" type="range" min="-8" max="8" step="0.1" value="2.6">
+                </div>
+                <div class="control">
+                    <label for="lighty"><span>Lumière Y</span><span id="lighty-val">3.4</span></label>
+                    <input id="lighty" type="range" min="0.2" max="10" step="0.1" value="3.4">
+                </div>
+                <div class="control">
+                    <label for="lightz"><span>Lumière Z</span><span id="lightz-val">1.4</span></label>
+                    <input id="lightz" type="range" min="-8" max="8" step="0.1" value="1.4">
+                </div>
             </div>
-            <div class="schema-note">Base du réalisme physique (PBR)</div>
-          </div>
-        </article>
+        </div>
 
-        <article class="flow-card">
-          <span class="flow-step">Étape 2</span>
-          <h3>Lancer des rayons et trouver les intersections</h3>
-          <p>
-            Chaque pixel génère des rayons (caméra, ombres, réflexions, réfractions).
-            On calcule leur intersection avec la scène via des structures d'accélération (BVH, KD-tree)
-            pour gérer efficacement des scènes massives et complexes.
-          </p>
-          <div class="flow-schema" aria-hidden="true">
-            <div class="schema-row">
-              <span class="schema-box">ray(o, d)</span>
-              <span class="schema-arrow">→</span>
-              <span class="schema-box">Intersect(scene)</span>
-              <span class="schema-arrow">=</span>
-              <span class="schema-pill">hit / miss</span>
+        <section class="section zone-b">
+            <div class="split">
+                <div class="side">
+                    <h2>Comment ça marche</h2>
+                    <p>Quatre étapes, calculées pour chaque pixel de l’image.</p>
+                </div>
+                <div>
+                <div class="row">
+                    <h3>Décrire la scène</h3>
+                    <p>La scène contient deux sphères, un sol en damier, un ciel en dégradé et une lumière ponctuelle. Chaque objet a sa couleur et son niveau de reflet.</p>
+                </div>
+                <div class="row">
+                    <h3>Trouver les intersections</h3>
+                    <p>Un rayon part de la caméra pour chaque pixel. Son intersection avec les sphères et le sol est calculée par une formule exacte, et on garde l’objet le plus proche.</p>
+                    <code>rayon(origine, direction) → objet le plus proche</code>
+                </div>
+                <div class="row">
+                    <h3>Éclairer et faire rebondir</h3>
+                    <p>Au point touché, on calcule les lumières ambiante, diffuse et spéculaire. Le rayon repart ensuite en reflet, jusqu’à quatre fois, en perdant de l’intensité à chaque rebond.</p>
+                </div>
+                <div class="row">
+                    <h3>Régler l’image finale</h3>
+                    <p>L’exposition ramène les couleurs dans une plage affichable, puis une correction gamma les adapte à l’écran.</p>
+                </div>
+                </div>
             </div>
-            <div class="schema-note">Accélération via BVH pour scalabilité</div>
-          </div>
-        </article>
-
-        <article class="flow-card">
-          <span class="flow-step">Étape 3</span>
-          <h3>Simuler la lumière (directe et indirecte)</h3>
-          <p>
-            À chaque intersection, on évalue l’éclairage direct et on lance de nouveaux rayons pour capturer
-            la lumière indirecte (path tracing).
-            Le transport de lumière est estimé par échantillonnage Monte Carlo.
-          </p>
-          <div class="flow-schema" aria-hidden="true">
-            <div class="schema-row">
-              <span class="schema-box">L = Le + ∫ BRDF · Li</span>
-            </div>
-            <div class="schema-row">
-              <span class="schema-box">recursive rays → GI</span>
-            </div>
-            <div class="schema-note">Global Illumination (GI)</div>
-          </div>
-        </article>
-
-        <article class="flow-card">
-          <span class="flow-step">Étape 4</span>
-          <h3>Accumuler, débruiter et optimiser</h3>
-          <p>
-            L’image est construite par accumulation de nombreux échantillons.
-            On applique ensuite des techniques modernes : denoising, upscaling et sampling adaptatif
-            pour améliorer la qualité tout en maîtrisant les performances.
-            Ces méthodes s’intègrent dans des pipelines industriels (engines, DCC).
-          </p>
-          <div class="flow-schema" aria-hidden="true">
-            <div class="schema-row">
-              <span class="schema-box">samples → accumulation</span>
-              <span class="schema-arrow">→</span>
-              <span class="schema-pill">image</span>
-            </div>
-            <div class="schema-row">
-              <span class="schema-box">+ denoise / upscale</span>
-            </div>
-            <div class="schema-note">Qualité vs performance contrôlée</div>
-          </div>
-        </article>
-      </div>
+        </section>
     </main>
 
-
-
-    <script type="module" src="./raytracer.js"></script>
-  </body>
+    <footer class="section zone-a contact">
+        <h2>Voir mes autres projets</h2>
+        <p class="muted">Projet personnel réalisé en 3e année d’IMAC, 2025 - 2026.</p>
+        <div class="actions">
+            <a class="button primary" href="https://lililica.github.io/Portfolio_web/">Mon portfolio</a>
+            <a class="button" href="https://github.com/Lililica/ProjetPersoIMAC2026" target="_blank" rel="noopener">Code sur GitHub</a>
+            <a class="button" href="https://lililica.github.io/Portfolio_web/#contact">Me contacter</a>
+        </div>
+    </footer>
+    <script type="module" src="raytracer.js?v=1.0"></script>
+</body>
 </html>
