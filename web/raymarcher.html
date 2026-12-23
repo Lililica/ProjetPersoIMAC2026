@@ -816,10 +816,10 @@
 
           <div class="flow-grid">
             <article class="flow-card">
-              <span class="flow-step">Etape 1</span>
+              <span class="flow-step">Étape 1</span>
               <h3>Définir une distance signée SDF</h3>
               <p>On écrit une fonction qui retourne la distance à la surface la plus proche. Le signe indique intérieur/extérieur.
-                Ces fonctions sont dabord définies pour des formes simples (sphère, cube, etc.) puis combinées pour créer des scènes complexes.
+                Ces fonctions sont d'abord définies pour des formes simples (sphère, cube, etc.) puis combinées pour créer des scènes complexes.
                 Je me suis très largement inspiré de <a href="https://iquilezles.org/articles/distfunctions/" target="_blank" rel="noopener">iquilezles</a> pour implémenter une bibliothèque de SDFs et d'opérations booléennes.
               </p>
               <div class="flow-schema" aria-hidden="true">
@@ -835,7 +835,7 @@
             </article>
 
             <article class="flow-card">
-              <span class="flow-step">Etape 2</span>
+              <span class="flow-step">Étape 2</span>
               <h3>Avancer le rayon d'un pas égal à la distance estimée</h3>
               <p>Chaque itération avance de d, ce qui évite de tester point par point et accélère fortement la marche.</p>
               <div class="flow-schema" aria-hidden="true">
@@ -844,8 +844,8 @@
             </article>
 
             <article class="flow-card">
-              <span class="flow-step">Etape 3</span>
-              <h3>Arreter a l'impact (epsilon) ou a la distance max</h3>
+              <span class="flow-step">Étape 3</span>
+              <h3>Arrêter à l'impact (epsilon) ou à la distance max</h3>
               <p>On stoppe soit quand d devient très petit (hit), soit quand la distance cumulée dépasse la limite (miss).</p>
               <div class="flow-schema" aria-hidden="true">
                 <div class="schema-row">
@@ -860,9 +860,9 @@
             </article>
 
             <article class="flow-card">
-              <span class="flow-step">Etape 4</span>
-              <h3>Estimer la normale (differences finies) puis shader la surface</h3>
-              <p>On approxime le gradient de la SDF autour du point d'impact pour calculer lumière diffuse, spéculaire et ambiance.</p>
+              <span class="flow-step">Étape 4</span>
+              <h3>Estimer la normale (différences finies) puis shader la surface</h3>
+              <p>On approxime le gradient de la SDF autour du point d'impact pour calculer les lumières diffuse, spéculaire et ambiante.</p>
               <div class="flow-schema" aria-hidden="true">
                 <div class="schema-row">
                   <span class="schema-box">n = normalize(vec3(

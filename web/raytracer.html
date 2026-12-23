@@ -280,13 +280,13 @@ html, body {
       <section class="grid">
         <article class="panel">
           <div class="viewer-wrap">
-            <canvas id="rt-view" aria-label="Raytracer WebGPU viewer"></canvas>
+            <canvas id="rt-view" aria-label="Raytracer WebGL2 viewer"></canvas>
           </div>
           <div class="meta">
             <h1>Live Raytracer Viewer</h1>
             <p>
-              Viewer WebGL2 en temps reel: sphere + plan, rebonds speculaires et sky lighting.
-              Les controles a droite pilotent les parametres du shader.
+              Viewer WebGL2 en temps réel : sphère + plan, rebonds spéculaires et sky lighting.
+              Les contrôles à droite pilotent les paramètres du shader.
             </p>
           </div>
         </article>
@@ -340,7 +340,7 @@ html, body {
 
       <div class="flow-grid">
         <article class="flow-card">
-          <span class="flow-step">Etape 1</span>
+          <span class="flow-step">Étape 1</span>
           <h3>Construire une scène physiquement réaliste</h3>
           <p>
             On décrit la géométrie (maillages, instances), les matériaux (BRDF/BSDF complexes : métal, verre, subsurface…)
@@ -358,7 +358,7 @@ html, body {
         </article>
 
         <article class="flow-card">
-          <span class="flow-step">Etape 2</span>
+          <span class="flow-step">Étape 2</span>
           <h3>Lancer des rayons et trouver les intersections</h3>
           <p>
             Chaque pixel génère des rayons (caméra, ombres, réflexions, réfractions).
@@ -378,7 +378,7 @@ html, body {
         </article>
 
         <article class="flow-card">
-          <span class="flow-step">Etape 3</span>
+          <span class="flow-step">Étape 3</span>
           <h3>Simuler la lumière (directe et indirecte)</h3>
           <p>
             À chaque intersection, on évalue l’éclairage direct et on lance de nouveaux rayons pour capturer
@@ -397,7 +397,7 @@ html, body {
         </article>
 
         <article class="flow-card">
-          <span class="flow-step">Etape 4</span>
+          <span class="flow-step">Étape 4</span>
           <h3>Accumuler, débruiter et optimiser</h3>
           <p>
             L’image est construite par accumulation de nombreux échantillons.
